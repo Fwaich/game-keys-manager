@@ -23,8 +23,11 @@ func main() {
 
 	gameKeys := parser.ParseFromTXT(filename)
 
-	fmt.Println("Name: ", gameKeys.Title)
+	fmt.Println("Name:", gameKeys.Title)
+	fmt.Println("Platform:", gameKeys.Platform)
+	fmt.Println("Region:", gameKeys.Region)
 
+	fmt.Println("Content:")
 	for _, key := range gameKeys.CDKeys {
 		fmt.Println(key)
 	}

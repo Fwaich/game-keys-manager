@@ -1,6 +1,12 @@
 package models
 
+type GameInfo struct {
+	Title    string
+	Platform string
+	Region   string
+}
+
 type GameKeys struct {
-	Title  string
+	GameInfo
 	CDKeys []string
 }
