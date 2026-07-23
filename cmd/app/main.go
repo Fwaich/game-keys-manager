@@ -21,7 +21,10 @@ func main() {
 
 	filename := args[1]
 
-	gameKeys := parser.ParseFromTXT(filename)
+	gameKeys, err := parser.ParseFromTXT(filename)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	fmt.Println("Name:", gameKeys.Title)
 	fmt.Println("Platform:", gameKeys.Platform)
