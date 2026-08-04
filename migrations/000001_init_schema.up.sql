@@ -1,0 +1,68 @@
+--GAMES
+CREATE TABLE IF NOT EXISTS games (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--PLATFORMS
+CREATE TABLE IF NOT EXISTS platforms (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--REGIONS
+CREATE TABLE IF NOT EXISTS regions (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(20) NOT NULL UNIQUE,
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--PARCHASES
+CREATE TABLE IF NOT EXISTS purchases (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    
+    -- Relations
+    game_id INT UNSIGNED NOT NULL,
+    platform_id INT UNSIGNED NOT NULL,
+    region_id INT UNSIGNED NOT NULL,
+    
+    -- Parchase info
+    quantity INT UNSIGNED NOT NULL,         
+    price_per_unit DECIMAL(10,2) NOT NULL,
+    total_price DECIMAL(10,2) GENERATED ALWAYS AS (quantity * price_per_unit) STORED,
+    
+    -- System fields
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign keys
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE RESTRICT,
+    FOREIGN KEY (platform_id) REFERENCES platforms(id) ON DELETE RESTRICT,
+    FOREIGN KEY (region_id) REFERENCES regions(id) ON DELETE RESTRICT,
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--CDKEYS
+CREATE TABLE IF NOT EXISTS cdkeys (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    
+    -- Key itself
+    key_value VARCHAR(40) NOT NULL UNIQUE,
+    
+    -- Relations
+    game_id INT UNSIGNED NOT NULL,
+    platform_id INT UNSIGNED NOT NULL,
+    region_id INT UNSIGNED NOT NULL,
+    purchase_id INT UNSIGNED NOT NULL,
+    
+    -- Key status
+    is_listed BOOLEAN DEFAULT FALSE,
+    sold_at TIMESTAMP NULL,
+    
+    -- System fields
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign keys
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE RESTRICT,
+    FOREIGN KEY (platform_id) REFERENCES platforms(id) ON DELETE RESTRICT,
+    FOREIGN KEY (region_id) REFERENCES regions(id) ON DELETE RESTRICT,
+    FOREIGN KEY (purchase_id) REFERENCES purchases(id) ON DELETE RESTRICT,
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
