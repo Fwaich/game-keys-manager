@@ -5,7 +5,9 @@ import (
 	"log"
 	"os"
 
+	"github.com/Fwaich/game-keys-manager/internal/database"
 	"github.com/Fwaich/game-keys-manager/internal/parser"
+	"github.com/Fwaich/game-keys-manager/internal/repository"
 )
 
 func main() {
@@ -34,5 +36,21 @@ func main() {
 	for _, key := range gameKeys.CDKeys {
 		fmt.Println(key)
 	}
+
+	fmt.Print("Number of keys: ")
+	fmt.Println(len(gameKeys.CDKeys))
+
+	db, err := database.Init()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	rep := repository.NewGameRepository(db)
+
+	if err := rep.SaveGameKeys(gameKeys, 0.5); err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Сохранено!!!")
 
 }
